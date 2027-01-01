@@ -3382,7 +3382,7 @@ document.querySelector('#tasbeeh-reset').addEventListener('click', () => {
 });
 
 async function fetchData() {
-  const sources = ['api.php', 'data.json'];
+  const sources = ['data.json'];
   let lastError;
   for (const source of sources) {
     try {
