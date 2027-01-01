@@ -8077,3 +8077,5 @@ body.app-share-prompt-open { overflow: hidden; }
 .auth-show-pass{background:none;border:0;color:#e7c65a;cursor:pointer;font-size:13px;text-align:right;padding:4px}
 .auth-mode-switch{border-radius:999px!important;background:#ffffff12!important;padding:4px}
 .auth-mode-switch button.is-active{background:#c9a227!important;color:#123c2b!important;border-radius:999px}
+
+.nav-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}.nav-tabs::-webkit-scrollbar{display:none}

@@ -1,7 +1,1 @@
-export async function registerUnsServiceWorker() {
-  if (__GITHUB_PAGES__ || !('serviceWorker' in navigator)) return;
-  const { registerSW } = await import('virtual:pwa-register');
-  registerSW({
-    immediate: true,
-  });
-}
+export async function registerUnsServiceWorker(){if(!('serviceWorker' in navigator))return;try{await navigator.serviceWorker.register('/sw.js',{scope:'/'});await navigator.serviceWorker.ready;}catch(e){console.error(e)}}
