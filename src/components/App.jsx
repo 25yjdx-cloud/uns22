@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
@@ -17,6 +17,7 @@ import SurahInfoModal from './SurahInfoModal.jsx';
 import SpiritualMessageModal from './SpiritualMessageModal.jsx';
 import AppSharePrompt from './AppSharePrompt.jsx';
 import TodayPanel from './TodayPanel.jsx';
+import RamadanPanel from './RamadanPanel.jsx';
 import { initializeUnsDatabase } from '../services/unsDatabase.js';
 
 function MainNavigation() {
@@ -29,7 +30,7 @@ function OtherSections() {
       <LegacyMarkup selector="#azkar-panel" />
       <LegacyMarkup selector="#tasbeeh-panel" />
       <LegacyMarkup selector="#duas-panel" />
-      <LegacyMarkup selector="#telegram-panel" />
+      <LegacyMarkup selector="#ramadan-panel" />
       <TadabburPage />
       <SelfAccountability />
     </>
@@ -42,6 +43,8 @@ function MobileNavigation() {
 }
 
 export default function App() {
+  const [mounted,setMounted]=useState(false);
+  useEffect(()=>{const t=setTimeout(()=>setMounted(true),50);return()=>clearTimeout(t)},[]);
   useEffect(() => {
     const refreshLegacyState = (event) => {
       const keys = event.detail?.keys ?? [];
@@ -94,7 +97,6 @@ export default function App() {
       <Header />
       <AuthEntryPoints />
       <main className="container app-shell">
-        <TodayPanel />
         <MainNavigation />
         <LegacyMarkup selector="#load-status" />
         <div className="tab-content">
@@ -113,6 +115,8 @@ export default function App() {
       <AzkarAudioPlayer />
       <SpiritualMessageModal />
       <AppSharePrompt />
+      {mounted && document.querySelector('#today-root') && createPortal(<TodayPanel/>,document.querySelector('#today-root'))}
+      {mounted && document.querySelector('#ramadan-root') && createPortal(<RamadanPanel/>,document.querySelector('#ramadan-root'))}
     </>
   );
 }

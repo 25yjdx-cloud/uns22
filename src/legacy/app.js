@@ -1957,7 +1957,7 @@ function stopTelegramPromoTimer() {
 function startTelegramPromoTimer() {
   if (telegramPromoDismissed || telegramPromoStartedAt
     || document.visibilityState !== 'visible'
-    || !document.querySelector('#telegram-panel').classList.contains('active')) return;
+    || !document.querySelector('#ramadan-panel').classList.contains('active')) return;
   telegramPromoStartedAt = Date.now();
   const remaining = Math.max(0, 50000 - telegramPromoElapsed);
   telegramPromoTimer = window.setTimeout(() => {
