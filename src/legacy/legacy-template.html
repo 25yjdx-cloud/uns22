@@ -589,7 +589,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
           </div>
           <div class="modal-body">
-            <p class="settings-note">ستُستكمل عملية الدفع على صفحة Paymob الآمنة، أو عبر رابط InstaPay الرسمي. لا تدخل رقم بطاقة أو رمز CVV أو بيانات حساب بنكي داخل هذا التطبيق؛ تُدار تسوية Paymob من حساب التاجر لدى المزود.</p>
+            <p class="settings-note">الدفع عبر رابط InstaPay الرسمي فقط. لا تدخل أي بيانات بنكية داخل التطبيق.</p>
             <form id="support-payment-form" class="support-payment-form">
               <label class="settings-control" for="support-amount">مبلغ الدعم (جنيه مصري)
                 <select id="support-amount" class="form-select" required>
@@ -601,10 +601,10 @@
               </label>
               <label class="settings-control" for="support-method">وسيلة الدفع
                 <select id="support-method" class="form-select" required>
-                  <option value="card">بطاقة ائتمان / خصم عبر Paymob</option>
-                  <option value="vodafone_cash">Vodafone Cash عبر Paymob</option>
-                  <option value="etisalat_cash">Etisalat Cash عبر Paymob</option>
-                  <option value="orange_cash">Orange Cash عبر Paymob</option>
+                  
+                  
+                  
+                  
                   <option value="instapay">InstaPay (رابط التحصيل الرسمي)</option>
                 </select>
               </label>
@@ -621,7 +621,7 @@
               <button id="support-payment-submit" class="btn btn-success w-100" type="submit">المتابعة إلى الدفع الآمن</button>
               <p id="support-payment-status" class="settings-note" role="status" aria-live="polite"></p>
             </form>
-            <p class="settings-note mt-3">إعداد مفاتيح التاجر ومعرّفات تكامل Paymob ورابط InstaPay الرسمي يتم على الخادم فقط، ولا تُعرض مفاتيح سرية في الواجهة.</p>
+            <p class="settings-note mt-3">رابط InstaPay الرسمي فقط، ولا تُعرض مفاتيح سرية في الواجهة.</p>
           </div>
         </div>
       </div>
@@ -664,7 +664,7 @@
               <li>تحديثات روحانية مخصصة.</li>
             </ul>
             <div class="telegram-promo-actions">
-              <button class="btn btn-success w-100" type="button" data-open-account data-payment-method="paymob">المتابعة إلى Paymob الآمن</button>
+              <button class="btn btn-success w-100" type="button" data-open-account data-payment-method="paymob">الدفع عبر InstaPay</button>
               <button class="btn btn-outline-success w-100" type="button" data-open-account data-payment-method="instapay">الدفع عبر InstaPay</button>
               <a class="btn btn-success w-100 mt-2" href="https://ipn.eg/S/ahmedgdduhfjbvdtssdg/instapay/4Os6Cm" target="_blank" rel="noopener">ادفع عبر InstaPay — ahmedgdduhfjbvdtssdg@instapay</a>
               <p class="settings-note mt-2">بوت Telegram هيتفعل قريبًا مجانًا للأذكار.</p>
