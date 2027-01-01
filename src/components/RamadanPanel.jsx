@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Coordinates, CalculationMethod, PrayerTimes } from 'adhan';
 const items=['ورد الختمة اليومي (20 صفحة)','صلاة التراويح','قيام الليل','صدقة اليوم','أذكار الصباح والمساء','سؤال اليوم','إفطار صائم / مساعدة حد'];
 const fmt=d=>d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
 export default function RamadanPanel(){
  const[done,setDone]=useState(()=>JSON.parse(localStorage.getItem('uns.ramadan')||'{}'));
  const[showImsakiya,setShowImsakiya]=useState(false);
+ const[quiz,setQuiz]=useState(null);const[qi,setQi]=useState(0);const[score,setScore]=useState(0);const[picked,setPicked]=useState(null);
+ useEffect(()=>{fetch('quiz.json').then(r=>r.json()).then(setQuiz).catch(()=>{})},[]);
  const toggle=i=>{const n={...done,[i]:!done[i]};setDone(n);localStorage.setItem('uns.ramadan',JSON.stringify(n))};
  const pct=Math.round(items.filter((_,i)=>done[i]).length/items.length*100);
  const days=Math.ceil((new Date('2027-02-08T00:00:00+02:00')-Date.now())/864e5);
@@ -16,10 +18,17 @@ export default function RamadanPanel(){
   {items.map((x,i)=><label key={x} style={{display:'flex',gap:10,padding:'12px 4px',borderBottom:'1px solid #ffffff18',cursor:'pointer'}}><input type="checkbox" checked={!!done[i]} onChange={()=>toggle(i)}/>{x}</label>)}
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:10,marginTop:16}}>
    <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>خطة الختمة</b><p>20 صفحة يوميًا = ختمة في 30 يوم. 40 صفحة = ختمتين.</p></div>
-   <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>سؤال اليوم</b><p>سؤال واحد بعد الإفطار، وشهادة إتمام آخر الشهر.</p></div>
+   <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>أسئلة دينية</b><p>اختبر معلوماتك سؤال ورا سؤال.</p><button onClick={()=>{setQi(0);setScore(0);setPicked(null);document.querySelector('#quiz-box')?.scrollIntoView({behavior:'smooth'})}} style={{background:'#c9a227',border:0,borderRadius:999,padding:'8px 18px',fontWeight:800,cursor:'pointer'}}>ابدأ الأسئلة</button></div>
    <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>تحدي العائلة</b><p>فريق صغير ونقاط على الورد والتراويح والصدقة.</p></div>
    <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>العشر الأواخر</b><p>وضع خاص لليالي الوتر وليلة القدر.</p></div>
   </div>
+  {quiz&&quiz[qi]&&<div id="quiz-box" style={{background:'#ffffff12',borderRadius:16,padding:18,marginTop:16}}>
+   <b>سؤال {qi+1} من {quiz.length} · نقاطك {score}</b>
+   <p style={{fontSize:20}}>{quiz[qi].q}</p>
+   {quiz[qi].choices.map((c,i)=><button key={c} disabled={picked!==null} onClick={()=>{setPicked(i);if(i===quiz[qi].answer)setScore(score+1)}} style={{display:'block',width:'100%',margin:'8px 0',padding:12,borderRadius:12,border:'1px solid #c9a227',background:picked===null?'transparent':i===quiz[qi].answer?'#1d7a4f':i===picked?'#8b2e2e':'transparent',color:'#f5ecd7',cursor:'pointer'}}>{c}</button>)}
+   {picked!==null&&<button onClick={()=>{setPicked(null);setQi(qi+1)}} style={{background:'#c9a227',border:0,borderRadius:999,padding:'8px 20px',fontWeight:800,cursor:'pointer'}}>{qi+1<quiz.length?'السؤال التالي':'إنهاء'}</button>}
+  </div>}
+  {quiz&&qi>=quiz.length&&<p style={{textAlign:'center',fontSize:20}}>خلصت 🎉 نتيجتك {score} من {quiz.length}</p>}
   <button onClick={()=>setShowImsakiya(!showImsakiya)} style={{marginTop:16,background:'#c9a227',border:0,borderRadius:999,padding:'10px 22px',fontWeight:800,cursor:'pointer'}}>{showImsakiya?'إخفاء الإمساكية':'عرض إمساكية رمضان 2027'}</button>
   {showImsakiya&&<div style={{marginTop:14,maxHeight:420,overflow:'auto'}}><table style={{width:'100%',borderCollapse:'collapse',textAlign:'center'}}><thead><tr><th>اليوم</th><th>التاريخ</th><th>الفجر/السحور</th><th>المغرب/الإفطار</th></tr></thead><tbody>{imsakiya.map(r=><tr key={r.day} style={{borderTop:'1px solid #ffffff18'}}><td>{r.day} رمضان</td><td>{r.date}</td><td>{r.fajr}</td><td>{r.maghrib}</td></tr>)}</tbody></table><p style={{opacity:.8,fontSize:13}}>مواقيت القاهرة بالحساب المصري، وتتأكد مع رؤية الهلال.</p></div>}
  </section>;

@@ -4,8 +4,10 @@ const NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'ا
 const fmt=d=>d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
 export default function TodayPanel(){
  const[now,setNow]=useState(new Date());
+ const[adhanOn,setAdhanOn]=useState(localStorage.getItem('uns.adhan')==='1');
  const[coords,setCoords]=useState({lat:30.0444,lng:31.2357,label:'القاهرة'});
  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(t)},[]);
+ useEffect(()=>{if(!adhanOn)return;const c=new Coordinates(coords.lat,coords.lng);const tt=new PrayerTimes(c,new Date(),CalculationMethod.Egyptian());const timers=Object.keys(NAMES).filter(k=>k!=='sunrise').map(k=>{const ms=tt[k]-Date.now();return ms>0?setTimeout(()=>{new Audio('audio/azkar/20.mp3').play().catch(()=>{});if('Notification' in window&&Notification.permission==='granted')new Notification('حان وقت صلاة '+NAMES[k]);},ms):null});return()=>timers.forEach(x=>x&&clearTimeout(x))},[adhanOn,coords]);
  useEffect(()=>{navigator.geolocation?.getCurrentPosition(p=>setCoords({lat:p.coords.latitude,lng:p.coords.longitude,label:'موقعك'}),()=>{})},[]);
  const c=new Coordinates(coords.lat,coords.lng);
  const times=new PrayerTimes(c,now,CalculationMethod.Egyptian());
@@ -21,6 +23,7 @@ export default function TodayPanel(){
   <div style={{display:'flex',flexWrap:'wrap',gap:8,justifyContent:'center',marginTop:12}}>
    {Object.keys(NAMES).map(k=><span key={k} style={{background:'#ffffff14',padding:'6px 10px',borderRadius:999}}>{NAMES[k]} {fmt(times[k])}</span>)}
   </div>
+  <button onClick={async()=>{const v=!adhanOn;setAdhanOn(v);localStorage.setItem('uns.adhan',v?'1':'0');if(v&&'Notification' in window)await Notification.requestPermission();}} style={{marginTop:14,background:adhanOn?'#1d7a4f':'#c9a227',border:0,borderRadius:999,padding:'10px 22px',fontWeight:800,cursor:'pointer'}}>{adhanOn?'الأذان مفعّل 🔊 اضغط للإيقاف':'فعّل الأذان والإشعار عند كل صلاة'}</button>
   <div style={{marginTop:12}}>رمضان باقي <b style={{color:'#e8c766'}}>{days} يوم</b> · الإفطار {fmt(times.maghrib)} · السحور/الفجر {fmt(times.fajr)}</div>
  </section>;
 }
