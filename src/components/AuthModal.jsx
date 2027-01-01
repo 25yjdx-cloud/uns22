@@ -23,6 +23,7 @@ export default function AuthModal() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [formError, setFormError] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const isSignUp = mode === 'signup';
 
   useEffect(() => {
@@ -95,7 +96,7 @@ export default function AuthModal() {
           </div>
         ) : (
           <>
-            <p className="auth-modal-description">سجّل الدخول لحفظ تقدمك ومزامنة بياناتك بين أجهزتك.</p>
+            <p className="auth-modal-description">سجّل الدخول لحفظ تقدمك ومزامنة بياناتك بين أجهزتك.</p><ul className="auth-benefits"><li>✓ وردك وختمتك محفوظة</li><li>✓ سلسلة أيامك ما تضيعش</li><li>✓ تحدي العائلة والترتيب</li></ul>
             <div className="auth-mode-switch" role="tablist" aria-label="نوع الحساب">
               <button type="button" role="tab" aria-selected={!isSignUp} className={!isSignUp ? 'is-active' : ''} onClick={() => setMode('signin')}>تسجيل الدخول</button>
               <button type="button" role="tab" aria-selected={isSignUp} className={isSignUp ? 'is-active' : ''} onClick={() => setMode('signup')}>إنشاء حساب جديد</button>
@@ -110,8 +111,9 @@ export default function AuthModal() {
               <label htmlFor="auth-email">البريد الإلكتروني</label>
               <input id="auth-email" type="email" autoComplete="email" inputMode="email" dir="ltr" placeholder="name@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={authBusy} />
               <label htmlFor="auth-password">كلمة المرور</label>
-              <input id="auth-password" type="password" autoComplete={isSignUp ? 'new-password' : 'current-password'} dir="ltr" placeholder="٦ أحرف على الأقل" minLength={isSignUp ? 6 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required disabled={authBusy} />
+              <input id="auth-password" type={showPass ? "text" : "password"} autoComplete={isSignUp ? 'new-password' : 'current-password'} dir="ltr" placeholder="٦ أحرف على الأقل" minLength={isSignUp ? 6 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required disabled={authBusy} />
               {authNotice && <p className="auth-success" role="status">{authNotice}</p>}
+              <button type="button" className="auth-show-pass" onClick={() => setShowPass(!showPass)}>{showPass ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}</button>
               {(formError || authError) && <p className="auth-error" role="alert">{formError || authError}</p>}
               <button type="submit" className="auth-email-submit" disabled={authBusy}>
                 {authBusy ? 'جارٍ التحقق…' : isSignUp ? 'إنشاء حساب' : 'تسجيل الدخول'}

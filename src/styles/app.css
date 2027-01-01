@@ -8067,3 +8067,13 @@ body.app-share-prompt-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .app-share-prompt-dialog { animation: none; }
 }
+.auth-modal{border:1px solid #c9a22755!important;border-radius:28px!important;box-shadow:0 24px 70px rgba(0,0,0,.45)!important;background:linear-gradient(160deg,#123c2b,#0b2418)!important;color:#f5eeda!important}
+.auth-modal-brand-mark{background:linear-gradient(145deg,#e7c65a,#b98a1d)!important;color:#123c2b!important;border-radius:20px!important;font-size:34px!important}
+.auth-benefits{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0;justify-content:center}
+.auth-benefits li{background:#ffffff14;border:1px solid #c9a22744;border-radius:999px;padding:7px 12px;font-size:13px}
+.auth-email-form input{border-radius:14px!important;padding:14px!important;background:#ffffff10!important;color:#fff!important;border:1px solid #ffffff2a!important}
+.auth-email-submit,.auth-google-button{border-radius:999px!important;padding:14px!important;font-weight:800!important}
+.auth-email-submit{background:linear-gradient(145deg,#e7c65a,#c9a227)!important;color:#123c2b!important;border:0!important}
+.auth-show-pass{background:none;border:0;color:#e7c65a;cursor:pointer;font-size:13px;text-align:right;padding:4px}
+.auth-mode-switch{border-radius:999px!important;background:#ffffff12!important;padding:4px}
+.auth-mode-switch button.is-active{background:#c9a227!important;color:#123c2b!important;border-radius:999px}
