@@ -1966,8 +1966,8 @@ function startTelegramPromoTimer() {
   }, remaining);
 }
 
-document.querySelector('#telegram-tab').addEventListener('shown.bs.tab', startTelegramPromoTimer);
-document.querySelector('#telegram-tab').addEventListener('hide.bs.tab', stopTelegramPromoTimer);
+document.querySelector('#telegram-tab')?.addEventListener('shown.bs.tab', startTelegramPromoTimer);
+document.querySelector('#telegram-tab')?.addEventListener('hide.bs.tab', stopTelegramPromoTimer);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') stopTelegramPromoTimer();
   else startTelegramPromoTimer();
