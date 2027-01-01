@@ -50,7 +50,7 @@
         <button class="sidebar-nav-link" type="button" data-tab-target="#azkar-panel"><span aria-hidden="true">✧</span> الأذكار</button>
         <button class="sidebar-nav-link" type="button" data-tab-target="#tasbeeh-panel"><span aria-hidden="true">◉</span> المسبحة</button>
         <button id="duas-sidebar-tab" class="sidebar-nav-link" type="button" data-bs-toggle="pill" data-bs-target="#duas-panel" data-tab-target="#duas-panel" role="tab" aria-controls="duas-panel" aria-selected="false"><span aria-hidden="true">♡</span> الأدعية ودعاء الختم</button>
-        <button class="sidebar-nav-link" type="button" data-tab-target="#ramadan-panel"><span aria-hidden="true">🌙</span> رمضان يجمعنا</button>
+        <button class="sidebar-nav-link" type="button" data-tab-target="#telegram-panel"><span aria-hidden="true">➤</span> خدمة Telegram</button>
         <button id="memorization-open" class="sidebar-nav-link" type="button" data-open-memorization><span aria-hidden="true">۞</span> التحفيظ واختبار الحفظ</button>
         <button class="sidebar-nav-link" type="button" data-open-surah-info><span aria-hidden="true">ⓘ</span> معلومات ومقاصد السورة</button>
         <button class="sidebar-nav-link" type="button" data-open-spiritual-message><span aria-hidden="true">♡</span> رسالة أُنس</button>
@@ -75,8 +75,7 @@
   <main class="container app-shell">
     <nav class="main-navigation" aria-label="أقسام التطبيق">
       <div class="nav nav-pills app-tabs" id="appTabs" role="tablist">
-        <button class="nav-link active" id="today-tab" data-bs-toggle="pill" data-bs-target="#today-panel" type="button" role="tab" aria-controls="today-panel" aria-selected="true"><span aria-hidden="true">☀</span> اليوم</button>
-        <button class="nav-link" id="quran-tab" data-bs-toggle="pill" data-bs-target="#quran-panel" type="button" role="tab" aria-controls="quran-panel" aria-selected="false">
+        <button class="nav-link active" id="quran-tab" data-bs-toggle="pill" data-bs-target="#quran-panel" type="button" role="tab" aria-controls="quran-panel" aria-selected="true">
           <span aria-hidden="true">۞</span> القرآن الكريم
         </button>
         <button class="nav-link" id="azkar-tab" data-bs-toggle="pill" data-bs-target="#azkar-panel" type="button" role="tab" aria-controls="azkar-panel" aria-selected="false">
@@ -89,8 +88,8 @@
           <span aria-hidden="true">✧</span> أُنْس وتدبّر
         </button>
 
-        <button class="nav-link" id="ramadan-tab" data-bs-toggle="pill" data-bs-target="#ramadan-panel" type="button" role="tab" aria-controls="ramadan-panel" aria-selected="false">
-          <span aria-hidden="true">🌙</span> رمضان يجمعنا
+        <button class="nav-link" id="ramadan-tab" data-bs-toggle="pill" data-bs-target="#ramadan-panel" type="button" role="tab" aria-controls="telegram-panel" aria-selected="false">
+          <span aria-hidden="true">➤</span> خدمة Telegram
         </button>
         <button class="nav-link accountability-entry-tab" id="accountability-tab" data-bs-toggle="pill" data-bs-target="#accountability-panel" data-tab-target="#accountability-panel" type="button" role="tab" aria-controls="accountability-panel" aria-selected="false">
           <span aria-hidden="true">✦</span> مراقبة الذات
@@ -101,8 +100,7 @@
     <p id="load-status" class="load-status" role="status"></p>
 
     <div class="tab-content">
-      <section class="tab-pane fade show active" id="today-panel" role="tabpanel" aria-labelledby="today-tab" tabindex="0"><div id="today-root"></div></section>
-      <section class="tab-pane fade" id="quran-panel" role="tabpanel" aria-labelledby="quran-tab" tabindex="0">
+      <section class="tab-pane fade show active" id="quran-panel" role="tabpanel" aria-labelledby="quran-tab" tabindex="0">
         <div class="quran-layout">
           <aside id="quran-index" class="index-panel offcanvas-md offcanvas-start" tabindex="-1" aria-labelledby="index-title">
             <div class="offcanvas-header index-header">
@@ -308,7 +306,7 @@
         <div id="duas-list" class="duas-list" aria-live="polite"></div>
       </section>
 
-      <section class="tab-pane fade" id="ramadan-panel" role="tabpanel" aria-labelledby="ramadan-tab" tabindex="0"><div id="ramadan-root"></div></section>
+<section id="ramadan-panel" class="tab-pane fade" role="tabpanel"></section>
     </div>
 
   </main>
@@ -580,7 +578,53 @@
     </div>
   </div>
 
-  
+  <div class="modal fade" id="support-modal" tabindex="-1" aria-labelledby="support-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content settings-modal-content">
+          <div class="modal-header">
+            <div>
+              <p class="section-kicker mb-1">مساهمة آمنة</p>
+              <h2 id="support-title" class="modal-title h5">ساهم في تطوير وتوسيع أُنْس</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+          </div>
+          <div class="modal-body">
+            <p class="settings-note">ستُستكمل عملية الدفع على صفحة Paymob الآمنة، أو عبر رابط InstaPay الرسمي. لا تدخل رقم بطاقة أو رمز CVV أو بيانات حساب بنكي داخل هذا التطبيق؛ تُدار تسوية Paymob من حساب التاجر لدى المزود.</p>
+            <form id="support-payment-form" class="support-payment-form">
+              <label class="settings-control" for="support-amount">مبلغ الدعم (جنيه مصري)
+                <select id="support-amount" class="form-select" required>
+                  <option value="50">٥٠ ج.م</option>
+                  <option value="100">١٠٠ ج.م</option>
+                  <option value="250">٢٥٠ ج.م</option>
+                  <option value="500">٥٠٠ ج.م</option>
+                </select>
+              </label>
+              <label class="settings-control" for="support-method">وسيلة الدفع
+                <select id="support-method" class="form-select" required>
+                  <option value="card">بطاقة ائتمان / خصم عبر Paymob</option>
+                  <option value="vodafone_cash">Vodafone Cash عبر Paymob</option>
+                  <option value="etisalat_cash">Etisalat Cash عبر Paymob</option>
+                  <option value="orange_cash">Orange Cash عبر Paymob</option>
+                  <option value="instapay">InstaPay (رابط التحصيل الرسمي)</option>
+                </select>
+              </label>
+              <label class="settings-control" for="support-name">الاسم
+                <input id="support-name" class="form-control" type="text" maxlength="120" autocomplete="name" required>
+              </label>
+              <label class="settings-control" for="support-email">البريد الإلكتروني
+                <input id="support-email" class="form-control" type="email" maxlength="254" autocomplete="email" required>
+              </label>
+              <label id="support-phone-field" class="settings-control" for="support-phone">رقم الهاتف للدفع
+                <input id="support-phone" class="form-control" type="tel" maxlength="24" inputmode="tel" autocomplete="tel" pattern="\+?[0-9]{8,15}" title="أدخل رقم هاتف من 8 إلى 15 رقماً، ويمكن أن يبدأ بعلامة +">
+              </label>
+              <p id="support-payment-note" class="settings-note">لن تُخزّن بيانات الدفع على هذا الجهاز.</p>
+              <button id="support-payment-submit" class="btn btn-success w-100" type="submit">المتابعة إلى الدفع الآمن</button>
+              <p id="support-payment-status" class="settings-note" role="status" aria-live="polite"></p>
+            </form>
+            <p class="settings-note mt-3">إعداد مفاتيح التاجر ومعرّفات تكامل Paymob ورابط InstaPay الرسمي يتم على الخادم فقط، ولا تُعرض مفاتيح سرية في الواجهة.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div id="onboarding-tour" class="onboarding-tour" hidden aria-hidden="true">
@@ -602,7 +646,32 @@
       </section>
     </div>
 
-    
+    <div class="modal fade" id="telegram-promo-modal" tabindex="-1" aria-labelledby="telegram-promo-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content telegram-promo-modal-content">
+          <div class="modal-header">
+            <div>
+              <p class="section-kicker mb-1">عرض خاص لمتابعي البوت</p>
+              <h2 id="telegram-promo-title" class="modal-title h5">اشتراك أُنْس Telegram مدى الحياة</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق العرض"></button>
+          </div>
+          <div class="modal-body">
+            <p class="telegram-lifetime-price"><del>500 EGP</del><strong>250 EGP / 250 جنيه مصري مدى الحياة</strong></p>
+            <ul class="telegram-plan-benefits">
+              <li>آيات وورد قرآني يومي.</li>
+              <li>تذكيرات مستمرة بأذكار الصباح والمساء.</li>
+              <li>تحديثات روحانية مخصصة.</li>
+            </ul>
+            <div class="telegram-promo-actions">
+              <button class="btn btn-success w-100" type="button" data-open-account data-payment-method="paymob">المتابعة إلى Paymob الآمن</button>
+              <button class="btn btn-outline-success w-100" type="button" data-open-account data-payment-method="instapay">الدفع عبر InstaPay</button>
+              <a id="telegram-promo-start" class="btn btn-link" href="#" target="_blank" rel="noopener noreferrer" hidden>ابدأ مع بوت Telegram</a>
+            </div>
+            <p class="settings-note">يلزم ربط حساب Telegram أولاً. لا يتم تفعيل الاشتراك قبل التحقق من تأكيد الدفع.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="modal fade" id="telegram-success-modal" tabindex="-1" aria-labelledby="telegram-success-title" aria-hidden="true">
