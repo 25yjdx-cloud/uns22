@@ -8,6 +8,7 @@ import './styles/app.css';
 const rootElement = document.querySelector('#root');
 if (!rootElement) throw new Error('Application root element was not found.');
 
+window.addEventListener('error',e=>{document.body.innerHTML='<pre dir=ltr style=padding:20px>'+e.message+'</pre>'});
 createRoot(rootElement).render(
   <React.StrictMode>
     <AuthProvider>
