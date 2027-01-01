@@ -4,7 +4,7 @@ const NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'ا
 const fmt=d=>d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
 export default function TodayPanel(){
  const[now,setNow]=useState(new Date());
- const[adhanOn,setAdhanOn]=useState(localStorage.getItem('uns.adhan')==='1');
+ const[dl,setDl]=useState('');const[adhanOn,setAdhanOn]=useState(localStorage.getItem('uns.adhan')==='1');
  const[coords,setCoords]=useState({lat:30.0444,lng:31.2357,label:'القاهرة'});
  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(t)},[]);
  useEffect(()=>{if(!adhanOn)return;const c=new Coordinates(coords.lat,coords.lng);const tt=new PrayerTimes(c,new Date(),CalculationMethod.Egyptian());const timers=Object.keys(NAMES).filter(k=>k!=='sunrise').map(k=>{const ms=tt[k]-Date.now();return ms>0?setTimeout(()=>{new Audio('audio/azkar/20.mp3').play().catch(()=>{});if('Notification' in window&&Notification.permission==='granted')new Notification('حان وقت صلاة '+NAMES[k]);},ms):null});return()=>timers.forEach(x=>x&&clearTimeout(x))},[adhanOn,coords]);
@@ -24,6 +24,8 @@ export default function TodayPanel(){
    {Object.keys(NAMES).map(k=><span key={k} style={{background:'#ffffff14',padding:'6px 10px',borderRadius:999}}>{NAMES[k]} {fmt(times[k])}</span>)}
   </div>
   <button onClick={async()=>{const v=!adhanOn;setAdhanOn(v);localStorage.setItem('uns.adhan',v?'1':'0');if(v&&'Notification' in window)await Notification.requestPermission();}} style={{marginTop:14,background:adhanOn?'#1d7a4f':'#c9a227',border:0,borderRadius:999,padding:'10px 22px',fontWeight:800,cursor:'pointer'}}>{adhanOn?'الأذان مفعّل 🔊 اضغط للإيقاف':'فعّل الأذان والإشعار عند كل صلاة'}</button>
+  <button onClick={async()=>{setDl('جاري التنزيل...');try{const cache=await caches.open('zad-quran-pages-v1');let done=0;for(let i=1;i<=604;i+=20){await Promise.all(Array.from({length:Math.min(20,605-i)},(_,j)=>cache.add(`https://quran.ksu.edu.sa/png_big/${i+j}.png`).catch(()=>{})));done+=20;setDl(`نزل ${Math.min(done,604)} من 604 صفحة`)}const c2=await caches.open('uns-local-tafsir-v1');await Promise.all(['data/tafsir-muyassar.json','data/tafsir-wajiz.json','quran-text.json','data.json','quiz.json'].map(u=>c2.add(u).catch(()=>{})));setDl('تمام ✅ المصحف والتفسير جاهزين من غير نت')}catch(e){setDl('حصلت مشكلة، جرب على واي فاي')}}} style={{marginTop:10,background:'#c9a227',border:0,borderRadius:999,padding:'10px 22px',fontWeight:800,cursor:'pointer'}}>نزّل المصحف والتفسير للعمل من غير نت</button>
+  {dl&&<div style={{marginTop:8}}>{dl}</div>}
   <div style={{marginTop:12}}>رمضان باقي <b style={{color:'#e8c766'}}>{days} يوم</b> · الإفطار {fmt(times.maghrib)} · السحور/الفجر {fmt(times.fajr)}</div>
  </section>;
 }
