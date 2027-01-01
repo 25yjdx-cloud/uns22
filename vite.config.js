@@ -199,7 +199,6 @@ export default defineConfig({
           '**/*.php',
           '**/.htaccess',
           '**/audio/azkar/**',
-          '**/quran-text.json',
           '**/data/tafsir-muyassar.json',
           '**/data/tafsir-sharawi.json',
           '**/data/tafsir-wajiz.json',
@@ -210,6 +209,11 @@ export default defineConfig({
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/\.php$/i, /\/api\//i],
         runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/(?:cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\/.*/i,
+            handler: 'CacheFirst',
+            options: { cacheName: 'uns-cdn-v1', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 40, maxAgeSeconds: 365*24*60*60 } },
+          },
           {
             urlPattern: ({ url }) => url.pathname.endsWith('.php') || url.pathname.includes('/api/'),
             handler: 'NetworkOnly',
