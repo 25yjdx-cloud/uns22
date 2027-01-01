@@ -13,3 +13,30 @@ create policy "own events" on public.progress_events for all using(auth.uid()=us
 create policy "own progress" on public.user_progress for all using(auth.uid()=user_id) with check(auth.uid()=user_id);
 create policy "own answers" on public.quiz_answers for select using(auth.uid()=user_id);
 -- التصحيح على السيرفر فقط: لا سياسة قراءة لجدول الأسئلة من العميل.
+alter table public.profiles add column if not exists city text, add column if not exists lat double precision, add column if not exists lng double precision, add column if not exists calc_method text default 'Egyptian', add column if not exists timezone text default 'Africa/Cairo';
+alter table public.user_progress add column if not exists khatma_part int default 1, add column if not exists last_date date;
+alter table public.progress_events add column if not exists idempotency_key text unique;
+create table if not exists public.streaks(user_id uuid primary key references auth.users on delete cascade, current_streak int default 0, longest_streak int default 0, last_day date);
+create table if not exists public.adhkar_progress(user_id uuid references auth.users on delete cascade, day date not null, dhikr text not null, count int default 0, primary key(user_id,day,dhikr));
+create table if not exists public.teams(id uuid primary key default gen_random_uuid(), name text not null, leader_id uuid references auth.users, created_at timestamptz default now());
+create table if not exists public.team_members(team_id uuid references public.teams on delete cascade, user_id uuid references auth.users on delete cascade, primary key(team_id,user_id));
+create table if not exists public.team_scores(team_id uuid references public.teams on delete cascade, user_id uuid references auth.users on delete cascade, score int default 0, primary key(team_id,user_id));
+create table if not exists public.notifications(user_id uuid primary key references auth.users on delete cascade, prayer boolean default true, wird boolean default true, quiz boolean default true);
+create table if not exists public.ramadan_config(id int primary key, season_year int, start_date date, imsakiya jsonb);
+alter table public.streaks enable row level security;
+alter table public.adhkar_progress enable row level security;
+alter table public.teams enable row level security;
+alter table public.team_members enable row level security;
+alter table public.team_scores enable row level security;
+alter table public.notifications enable row level security;
+alter table public.ramadan_config enable row level security;
+alter table public.quiz_questions enable row level security;
+create policy "own streaks" on public.streaks for all using(auth.uid()=user_id) with check(auth.uid()=user_id);
+create policy "own adhkar" on public.adhkar_progress for all using(auth.uid()=user_id) with check(auth.uid()=user_id);
+create policy "own notifications" on public.notifications for all using(auth.uid()=user_id) with check(auth.uid()=user_id);
+create policy "team members read" on public.teams for select using(exists(select 1 from public.team_members m where m.team_id=id and m.user_id=auth.uid()));
+create policy "team leader write" on public.teams for all using(auth.uid()=leader_id) with check(auth.uid()=leader_id);
+create policy "members read" on public.team_members for select using(auth.uid()=user_id);
+create policy "scores read" on public.team_scores for select using(auth.uid()=user_id);
+create policy "ramadan read" on public.ramadan_config for select using(true);
+-- quiz_questions: لا سياسة للعميل، التصحيح من Edge Function فقط.
