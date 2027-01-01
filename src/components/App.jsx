@@ -16,6 +16,7 @@ import TafsirModal from './TafsirModal.jsx';
 import SurahInfoModal from './SurahInfoModal.jsx';
 import SpiritualMessageModal from './SpiritualMessageModal.jsx';
 import AppSharePrompt from './AppSharePrompt.jsx';
+import TodayPanel from './TodayPanel.jsx';
 import { initializeUnsDatabase } from '../services/unsDatabase.js';
 
 function MainNavigation() {
@@ -93,6 +94,7 @@ export default function App() {
       <Header />
       <AuthEntryPoints />
       <main className="container app-shell">
+        <TodayPanel />
         <MainNavigation />
         <LegacyMarkup selector="#load-status" />
         <div className="tab-content">
