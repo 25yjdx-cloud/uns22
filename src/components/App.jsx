@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
@@ -30,7 +30,7 @@ function OtherSections() {
       <LegacyMarkup selector="#azkar-panel" />
       <LegacyMarkup selector="#tasbeeh-panel" />
       <LegacyMarkup selector="#duas-panel" />
-      <LegacyMarkup selector="#ramadan-panel" />
+      <section className="tab-pane fade" id="ramadan-panel" role="tabpanel" aria-labelledby="ramadan-tab" tabIndex="0"><RamadanPanel /></section>
       <TadabburPage />
       <SelfAccountability />
     </>
@@ -43,8 +43,6 @@ function MobileNavigation() {
 }
 
 export default function App() {
-  const [mounted,setMounted]=useState(false);
-  useEffect(()=>{const t=setTimeout(()=>setMounted(true),50);return()=>clearTimeout(t)},[]);
   useEffect(() => {
     const refreshLegacyState = (event) => {
       const keys = event.detail?.keys ?? [];
@@ -100,7 +98,7 @@ export default function App() {
         <MainNavigation />
         <LegacyMarkup selector="#load-status" />
         <div className="tab-content">
-          <LegacyMarkup selector="#today-panel" />
+          <section className="tab-pane fade show active" id="today-panel" role="tabpanel" aria-labelledby="today-tab" tabIndex="0"><TodayPanel /></section>
           <QuranReader />
           <OtherSections />
         </div>
@@ -116,8 +114,6 @@ export default function App() {
       <AzkarAudioPlayer />
       <SpiritualMessageModal />
       <AppSharePrompt />
-      {mounted && document.querySelector('#today-root') && createPortal(<TodayPanel/>,document.querySelector('#today-root'))}
-      {mounted && document.querySelector('#ramadan-root') && createPortal(<RamadanPanel/>,document.querySelector('#ramadan-root'))}
     </>
   );
 }
