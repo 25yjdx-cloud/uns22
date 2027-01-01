@@ -198,7 +198,6 @@ function requestQuranPageImage(page, direction = 0) {
       void quranPageImage.offsetWidth;
       quranPageImage.classList.add(direction > 0 ? 'page-turn-forward' : 'page-turn-backward');
     }
-    // تحميل مسبق: 20 صفحة للأمام و10 للخلف في وقت الخمول
     const preload=()=>{for(let i=1;i<=20;i++)prefetchQuranPage(page+i);for(let i=1;i<=10;i++)prefetchQuranPage(page-i);};
     if('requestIdleCallback' in window) requestIdleCallback(preload,{timeout:3000}); else setTimeout(preload,800);
   };
