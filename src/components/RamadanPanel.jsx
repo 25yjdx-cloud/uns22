@@ -5,6 +5,7 @@ const fmt=d=>d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
 export default function RamadanPanel(){
  const[done,setDone]=useState(()=>JSON.parse(localStorage.getItem('uns.ramadan')||'{}'));
  const[showImsakiya,setShowImsakiya]=useState(false);
+ const[pages,setPages]=useState(20);const[family,setFamily]=useState(()=>JSON.parse(localStorage.getItem('uns.family')||'[]'));const[name,setName]=useState('');
  const[quiz,setQuiz]=useState(null);const[qi,setQi]=useState(0);const[score,setScore]=useState(0);const[picked,setPicked]=useState(null);
  useEffect(()=>{fetch('quiz.json').then(r=>r.json()).then(setQuiz).catch(()=>{})},[]);
  const toggle=i=>{const n={...done,[i]:!done[i]};setDone(n);localStorage.setItem('uns.ramadan',JSON.stringify(n))};
@@ -17,9 +18,9 @@ export default function RamadanPanel(){
   <div style={{height:10,background:'#ffffff22',borderRadius:99}}><div style={{height:'100%',width:pct+'%',background:'#e8c766',borderRadius:99}}/></div>
   {items.map((x,i)=><label key={x} style={{display:'flex',gap:10,padding:'12px 4px',borderBottom:'1px solid #ffffff18',cursor:'pointer'}}><input type="checkbox" checked={!!done[i]} onChange={()=>toggle(i)}/>{x}</label>)}
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:10,marginTop:16}}>
-   <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>خطة الختمة</b><p>20 صفحة يوميًا = ختمة في 30 يوم. 40 صفحة = ختمتين.</p></div>
+   <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>خطة الختمة</b><p>هتقرأ كام صفحة في اليوم؟</p><input type="number" min="1" max="604" value={pages} onChange={e=>setPages(Number(e.target.value)||0)} style={{width:90,padding:8,borderRadius:10,textAlign:'center'}}/><p>{pages>0?`في 30 يوم هتقرأ ${pages*30} صفحة = ${(pages*30/604).toFixed(1)} ختمة. ${pages>=61?'ده أكتر من 3 ختمات 🏆':pages>=41?'قربت من ختمتين وكمل للثالثة 💪':pages>=21?'ختمة وكمل في الثانية 🌙':'كمل وهتوصل لختمة كاملة'}`:''}</p></div>
    <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>أسئلة دينية</b><p>اختبر معلوماتك سؤال ورا سؤال.</p><button onClick={()=>{setQi(0);setScore(0);setPicked(null);document.querySelector('#quiz-box')?.scrollIntoView({behavior:'smooth'})}} style={{background:'#c9a227',border:0,borderRadius:999,padding:'8px 18px',fontWeight:800,cursor:'pointer'}}>ابدأ الأسئلة</button></div>
-   <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>تحدي العائلة</b><p>فريق صغير ونقاط على الورد والتراويح والصدقة.</p></div>
+   <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>تحدي العائلة</b><p>ضيف أسماء العائلة وكل واحد ياخد نقاط على مهامه، والترتيب يظهر هنا. المزامنة بين الأجهزة هتكون على قاعدة البيانات.</p><input value={name} onChange={e=>setName(e.target.value)} placeholder="اسم المشارك" style={{padding:8,borderRadius:10,width:'65%'}}/> <button onClick={()=>{if(!name.trim())return;const n=[...family,{name:name.trim(),score:0}];setFamily(n);localStorage.setItem('uns.family',JSON.stringify(n));setName('')}} style={{background:'#c9a227',border:0,borderRadius:999,padding:'8px 14px',fontWeight:800,cursor:'pointer'}}>ضيف</button>{[...family].sort((a,b)=>b.score-a.score).map((m,i)=><div key={i} style={{display:'flex',justifyContent:'space-between',padding:'6px 0'}}><span>{i+1}. {m.name}</span><span>{m.score} نقطة <button onClick={()=>{const n=family.map(x=>x.name===m.name?{...x,score:x.score+10}:x);setFamily(n);localStorage.setItem('uns.family',JSON.stringify(n))}} style={{cursor:'pointer'}}>+10</button></span></div>)}</div>
    <div style={{background:'#ffffff12',borderRadius:14,padding:14}}><b>العشر الأواخر</b><p>وضع خاص لليالي الوتر وليلة القدر.</p></div>
   </div>
   {quiz&&quiz[qi]&&<div id="quiz-box" style={{background:'#ffffff12',borderRadius:16,padding:18,marginTop:16}}>
