@@ -6,6 +6,8 @@ const modalSelectors = [
   '#share-modal',
   '#bookmarks-modal',
   '#feedback-modal',
+  '#support-modal',
+  '#telegram-promo-modal',
   '#telegram-success-modal',
   '#memorization-modal',
 ];
