@@ -139,7 +139,7 @@ function prefetchQuranPage(page) {
   prefetcher.decoding = 'async';
   prefetcher.src = href;
   quranPrefetchCache.set(href, prefetcher);
-  if (quranPrefetchCache.size > 24) {
+  if (quranPrefetchCache.size > 80) {
     const oldest = quranPrefetchCache.keys().next().value;
     quranPrefetchCache.delete(oldest);
   }
@@ -181,7 +181,7 @@ function requestQuranPageImage(page, direction = 0) {
     image.decoding = 'async';
     quranPrefetchCache.set(href, image);
     image.src = href;
-    if (quranPrefetchCache.size > 24) quranPrefetchCache.delete(quranPrefetchCache.keys().next().value);
+    if (quranPrefetchCache.size > 80) quranPrefetchCache.delete(quranPrefetchCache.keys().next().value);
   }
   const commit = () => {
     if (requestId !== pageImageRequestId || page !== currentPage) return;
@@ -198,8 +198,9 @@ function requestQuranPageImage(page, direction = 0) {
       void quranPageImage.offsetWidth;
       quranPageImage.classList.add(direction > 0 ? 'page-turn-forward' : 'page-turn-backward');
     }
-    prefetchQuranPage(page - 1);
-    prefetchQuranPage(page + 1);
+    // تحميل مسبق: 20 صفحة للأمام و10 للخلف في وقت الخمول
+    const preload=()=>{for(let i=1;i<=20;i++)prefetchQuranPage(page+i);for(let i=1;i<=10;i++)prefetchQuranPage(page-i);};
+    if('requestIdleCallback' in window) requestIdleCallback(preload,{timeout:3000}); else setTimeout(preload,800);
   };
   const fail = () => {
     if (requestId !== pageImageRequestId || page !== currentPage) return;
