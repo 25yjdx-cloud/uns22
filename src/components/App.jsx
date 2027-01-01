@@ -100,6 +100,7 @@ export default function App() {
         <MainNavigation />
         <LegacyMarkup selector="#load-status" />
         <div className="tab-content">
+          <LegacyMarkup selector="#today-panel" />
           <QuranReader />
           <OtherSections />
         </div>
