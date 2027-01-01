@@ -54,6 +54,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const openHash=()=>{const id=location.hash.replace('#','');if(id)document.querySelector(`[data-bs-target="#${id}"]`)?.click()};
+    openHash();window.addEventListener('hashchange',openHash);
+    const onClick=e=>{const b=e.target.closest('[data-bs-target]');if(b)history.replaceState(null,'','#'+b.dataset.bsTarget.replace('#',''))};
+    document.addEventListener('click',onClick);
+    return()=>{window.removeEventListener('hashchange',openHash);document.removeEventListener('click',onClick)};
+  }, []);
+  useEffect(() => {
     let previous = window.scrollY;
     const onScroll = () => {
       const current = window.scrollY;
